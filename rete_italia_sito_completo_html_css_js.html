@@ -1,0 +1,689 @@
+<!--
+RETE ITALIA - Sito statico completo (aggiornato)
+Contenuto: Blocchi da copiare in file separati:
+- index.html
+- programs.html
+- about.html
+- podcast.html
+- contacts.html
+- css/style.css
+- js/script.js
+- assets/logo.png
+
+Note rapide:
+- Stream in diretta già impostato: http://46.4.40.246:8062/stream
+- Sostituisci assets/logo.png con il tuo logo reale
+- Il form contatti usa mailto: (modifica l'email in contacts.html)
+
+--- INIZIO FILES ---
+
+<!-- index.html -->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RETE ITALIA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="RETE ITALIA" class="logo">
+        <div class="titles">
+          <h1>RETE ITALIA</h1>
+          <p class="slogan">La voce della musica italiana nel mondo</p>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="programs.html">Programmi</a>
+        <a href="about.html">Chi siamo</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="contacts.html">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h2>Musica Italiana & Australian Spirit 🇮🇹🇦🇺</h2>
+        <p>Colleghiamo le comunità italiane nel mondo con le note che amano.</p>
+        <div class="cta-row">
+          <button id="playBtn" class="btn">▶ Ascolta la diretta</button>
+          <a href="programs.html" class="btn outline">Scopri i programmi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="now-playing container">
+      <div class="np-left">
+        <h3>Ora in onda</h3>
+        <p id="currentShow">Morning Italia con DJ Marco — 08:00</p>
+      </div>
+      <div class="np-right">
+        <h3>Prossimo</h3>
+        <p id="nextShow">Notizie & Cultura — 10:00</p>
+      </div>
+    </section>
+
+    <section class="featured container">
+      <h3>Ultime Notizie</h3>
+      <article class="card">
+        <h4>Musica Italiana nel mondo</h4>
+        <p>Da Roma a Sydney: nuove uscite, interviste e concerti.</p>
+        <a class="readmore" href="#">Leggi</a>
+      </article>
+
+      <article class="card">
+        <h4>Eventi & Festival</h4>
+        <p>La selezione della nostra redazione per concerti e serate.</p>
+        <a class="readmore" href="#">Scopri</a>
+      </article>
+    </section>
+
+    <section class="dj-section container">
+      <h3>I nostri DJ</h3>
+      <div class="dj-grid">
+        <div class="dj-card">
+          <div class="dj-avatar"></div>
+          <h4>DJ Marco</h4>
+          <p>Morning Italia — 08:00</p>
+        </div>
+        <div class="dj-card">
+          <div class="dj-avatar"></div>
+          <h4>DJ Sara</h4>
+          <p>Sunset Vibes — 18:00</p>
+        </div>
+        <div class="dj-card">
+          <div class="dj-avatar"></div>
+          <h4>DJ Luca</h4>
+          <p>Indie Connection — 20:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> RETE ITALIA — Tutti i diritti riservati</p>
+      <div class="socials">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="player-bar" id="playerBar">
+    <div class="player-left">
+      <img src="assets/logo.png" alt="logo" class="player-logo">
+      <div>
+        <div class="track-title">RETE ITALIA — Diretta</div>
+        <div class="track-sub">Musica Italiana • Live</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="toggleBtn" class="icon-btn">▶</button>
+      <input id="vol" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <audio id="radioPlayer" preload="none">
+    <source src="http://46.4.40.246:8062/stream" type="audio/mpeg">
+    Il tuo browser non supporta il player audio.
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+<!-- programs.html -->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Programmi - RETE ITALIA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="RETE ITALIA" class="logo">
+        <div class="titles">
+          <h1>RETE ITALIA</h1>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="programs.html" class="active">Programmi</a>
+        <a href="about.html">Chi siamo</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="contacts.html">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Palinsesto settimanale</h2>
+    <div class="schedule">
+      <!-- LUNEDI -->
+      <div class="day">
+        <h3>Lunedì</h3>
+        <ul>
+          <li><strong>06:00 - 09:00</strong> Morning Italia — DJ Marco</li>
+          <li><strong>09:00 - 12:00</strong> Mattina & Notizie — Redazione
+          </li>
+          <li><strong>12:00 - 14:00</strong> Pranzo Italiano — DJ Sara</li>
+          <li><strong>14:00 - 17:00</strong> Musica e Ricordi — DJ Luca</li>
+          <li><strong>17:00 - 19:00</strong> Aperitivo Italiano — DJ Marco</li>
+          <li><strong>19:00 - 21:00</strong> Serate d'Italia — DJ Sara</li>
+          <li><strong>21:00 - 00:00</strong> Notte Italiana — Mix</li>
+        </ul>
+      </div>
+
+      <!-- MARTEDI -->
+      <div class="day">
+        <h3>Martedì</h3>
+        <ul>
+          <li><strong>06:00 - 09:00</strong> Morning Italia — DJ Marco</li>
+          <li><strong>09:00 - 12:00</strong> Mattina & Notizie — Redazione</li>
+          <li><strong>12:00 - 14:00</strong> Pranzo Italiano — DJ Sara</li>
+          <li><strong>14:00 - 17:00</strong> Indie Italiano — DJ Luca</li>
+          <li><strong>17:00 - 19:00</strong> Talk & Cultura — Redazione</li>
+          <li><strong>19:00 - 21:00</strong> Serate d'Italia — DJ Sara</li>
+          <li><strong>21:00 - 00:00</strong> Vinyl Night — Ospiti</li>
+        </ul>
+      </div>
+
+      <!-- MERCOLEDI -->
+      <div class="day">
+        <h3>Mercoledì</h3>
+        <ul>
+          <li><strong>06:00 - 09:00</strong> Morning Italia — DJ Marco</li>
+          <li><strong>09:00 - 12:00</strong> News & Cultura — Redazione</li>
+          <li><strong>12:00 - 14:00</strong> Pranzo Italiano — DJ Sara</li>
+          <li><strong>14:00 - 17:00</strong> Classici Italiani — DJ Luca</li>
+          <li><strong>17:00 - 19:00</strong> Aperitivo Italiano — DJ Marco</li>
+          <li><strong>19:00 - 21:00</strong> Live Session — Ospiti</li>
+          <li><strong>21:00 - 00:00</strong> Notte Italiana — Mix</li>
+        </ul>
+      </div>
+
+      <!-- GIOVEDI -->
+      <div class="day">
+        <h3>Giovedì</h3>
+        <ul>
+          <li><strong>06:00 - 09:00</strong> Morning Italia — DJ Marco</li>
+          <li><strong>09:00 - 12:00</strong> Mattina & Notizie — Redazione</li>
+          <li><strong>12:00 - 14:00</strong> Pranzo Italiano — DJ Sara</li>
+          <li><strong>14:00 - 17:00</strong> Indie Showcase — DJ Luca</li>
+          <li><strong>17:00 - 19:00</strong> Talk & Cultura — Redazione</li>
+          <li><strong>19:00 - 21:00</strong> Serate d'Italia — DJ Sara</li>
+          <li><strong>21:00 - 00:00</strong> DJ Set — Guest</li>
+        </ul>
+      </div>
+
+      <!-- VENERDI -->
+      <div class="day">
+        <h3>Venerdì</h3>
+        <ul>
+          <li><strong>06:00 - 09:00</strong> Morning Italia — DJ Marco</li>
+          <li><strong>09:00 - 12:00</strong> Mattina & Notizie — Redazione</li>
+          <li><strong>12:00 - 14:00</strong> Pranzo Italiano — DJ Sara</li>
+          <li><strong>14:00 - 17:00</strong> Top 40 Italia — DJ Luca</li>
+          <li><strong>17:00 - 20:00</strong> Weekend Start — DJ Marco</li>
+          <li><strong>20:00 - 23:00</strong> Live Concerts — Ospiti</li>
+          <li><strong>23:00 - 02:00</strong> Afterhours — Mix</li>
+        </ul>
+      </div>
+
+      <!-- SABATO -->
+      <div class="day">
+        <h3>Sabato</h3>
+        <ul>
+          <li><strong>07:00 - 10:00</strong> Sabato in Musica — DJ Sara</li>
+          <li><strong>10:00 - 13:00</strong> Weekend Brunch — Redazione</li>
+          <li><strong>13:00 - 16:00</strong> Indie & Alternativa — DJ Luca</li>
+          <li><strong>16:00 - 19:00</strong> Radio Live — Ospiti</li>
+          <li><strong>19:00 - 23:00</strong> Serata Italiana — DJ Marco</li>
+        </ul>
+      </div>
+
+      <!-- DOMENICA -->
+      <div class="day">
+        <h3>Domenica</h3>
+        <ul>
+          <li><strong>08:00 - 11:00</strong> Colazione con la Radio — DJ Sara</li>
+          <li><strong>11:00 - 14:00</strong> Classici & Story — Redazione</li>
+          <li><strong>14:00 - 17:00</strong> Chillout Italiano — DJ Luca</li>
+          <li><strong>17:00 - 20:00</strong> Sunset Vibes — DJ Marco</li>
+          <li><strong>20:00 - 23:00</strong> Notte Italiana — Mix</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year2"></span> RETE ITALIA</p>
+    </div>
+  </footer>
+
+  <div class="player-bar">
+    <div class="player-left">
+      <img src="assets/logo.png" alt="logo" class="player-logo">
+      <div>
+        <div class="track-title">RETE ITALIA — Diretta</div>
+        <div class="track-sub">Musica Italiana • Live</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="toggleBtn2" class="icon-btn">▶</button>
+      <input id="vol2" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <audio id="radioPlayer2" preload="none">
+    <source src="http://46.4.40.246:8062/stream" type="audio/mpeg">
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+<!-- about.html -->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chi siamo - RETE ITALIA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="RETE ITALIA" class="logo">
+        <div class="titles">
+          <h1>RETE ITALIA</h1>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programmi</a>
+        <a href="about.html" class="active">Chi siamo</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="contacts.html">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Chi siamo</h2>
+    <p>RETE ITALIA nasce dall'idea di connettere le comunità italiane in Australia e nel mondo attraverso la musica. Siamo un gruppo di professionisti della radio, DJ e giornalisti appassionati della cultura musicale italiana. La nostra missione è portare le canzoni italiane, i loro autori e gli eventi più interessanti a un pubblico internazionale.</p>
+
+    <h3>Missione</h3>
+    <p>Offrire una selezione curata di musica italiana, promuovere artisti emergenti e creare uno spazio di confronto culturale tra Italia e Australia.</p>
+
+    <h3>Team</h3>
+    <ul>
+      <li><strong>Direttore:</strong> Marco Rossi</li>
+      <li><strong>Responsabile Programmi:</strong> Sara Bianchi</li>
+      <li><strong>Produzione:</strong> Luca Verdi e Redazione</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year4"></span> RETE ITALIA</p>
+    </div>
+  </footer>
+
+  <div class="player-bar">
+    <div class="player-left">
+      <img src="assets/logo.png" alt="logo" class="player-logo">
+      <div>
+        <div class="track-title">RETE ITALIA — Diretta</div>
+        <div class="track-sub">Musica Italiana • Live</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="toggleBtn3" class="icon-btn">▶</button>
+      <input id="vol3" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <audio id="radioPlayer3" preload="none">
+    <source src="http://46.4.40.246:8062/stream" type="audio/mpeg">
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+<!-- podcast.html -->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Podcast - RETE ITALIA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="RETE ITALIA" class="logo">
+        <div class="titles">
+          <h1>RETE ITALIA</h1>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programmi</a>
+        <a href="about.html">Chi siamo</a>
+        <a href="podcast.html" class="active">Podcast</a>
+        <a href="contacts.html">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Podcast & Repliche</h2>
+    <p>Riascolta le puntate più amate e le interviste esclusive.</p>
+
+    <div class="podcast-list">
+      <article class="pod-card">
+        <h4>Intervista a Marco — Speciale Estate</h4>
+        <p>Durata: 42:10</p>
+        <audio controls>
+          <source src="assets/pod1.mp3" type="audio/mpeg">
+        </audio>
+      </article>
+
+      <article class="pod-card">
+        <h4>Live Session: Band Italiana</h4>
+        <p>Durata: 55:23</p>
+        <audio controls>
+          <source src="assets/pod2.mp3" type="audio/mpeg">
+        </audio>
+      </article>
+
+      <!-- Aggiungi altri podcast in /assets/ e qui -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year5"></span> RETE ITALIA</p>
+    </div>
+  </footer>
+
+  <div class="player-bar">
+    <div class="player-left">
+      <img src="assets/logo.png" alt="logo" class="player-logo">
+      <div>
+        <div class="track-title">RETE ITALIA — Diretta</div>
+        <div class="track-sub">Musica Italiana • Live</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="toggleBtn4" class="icon-btn">▶</button>
+      <input id="vol4" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <audio id="radioPlayer4" preload="none">
+    <source src="http://46.4.40.246:8062/stream" type="audio/mpeg">
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+<!-- contacts.html -->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contatti - RETE ITALIA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="RETE ITALIA" class="logo">
+        <div class="titles">
+          <h1>RETE ITALIA</h1>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programmi</a>
+        <a href="about.html">Chi siamo</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="contacts.html" class="active">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-main">
+    <h2>Contatti e richieste</h2>
+    <p>Usa la casella qui sotto per inviarci una richiesta, proporre una canzone o segnalare un evento.</p>
+
+    <form class="contact-form" action="mailto:info@reteitalia.example" method="post" enctype="text/plain">
+      <label>Nome</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Tipo di richiesta</label>
+      <select name="type">
+        <option>Richiesta musica</option>
+        <option>Proposta evento</option>
+        <option>Informazioni</option>
+        <option>Altro</option>
+      </select>
+
+      <label>Messaggio / Richiesta</label>
+      <textarea name="message" rows="6" required></textarea>
+
+      <label><input type="checkbox" name="newsletter"> Voglio ricevere aggiornamenti e podcast via email</label>
+
+      <button class="btn" type="submit">Invia richiesta</button>
+    </form>
+
+    <section class="address">
+      <h3>Indirizzo</h3>
+      <p>Via Roma 1, Milano — Italia</p>
+      <p>Email: <a href="mailto:info@reteitalia.example">info@reteitalia.example</a></p>
+      <p>Telefono: +39 02 1234 5678</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year6"></span> RETE ITALIA</p>
+    </div>
+  </footer>
+
+  <div class="player-bar">
+    <div class="player-left">
+      <img src="assets/logo.png" alt="logo" class="player-logo">
+      <div>
+        <div class="track-title">RETE ITALIA — Diretta</div>
+        <div class="track-sub">Musica Italiana • Live</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="toggleBtn5" class="icon-btn">▶</button>
+      <input id="vol5" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <audio id="radioPlayer5" preload="none">
+    <source src="http://46.4.40.246:8062/stream" type="audio/mpeg">
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+<!-- css/style.css -->
+/* Reset rapido */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0b0d;
+  --panel:#121214;
+  --green: #009246; /* Italia */
+  --white: #ffffff;
+  --red: #ce2b37; /* Italia */
+  --aussie-blue: #00247d; /* Australia */
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.03);
+}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(135deg,var(--green) 0%,var(--white) 35%,var(--red) 70%,var(--aussie-blue) 100%);color:#fff;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.site-header{background:rgba(0,0,0,0.6);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,0.03)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem}
+.brand{display:flex;align-items:center;gap:0.75rem}
+.logo{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.titles h1{font-size:1.1rem;margin-bottom:0.15rem}
+.slogan{font-size:0.8rem;color:var(--muted)}
+.main-nav a{color:var(--muted);margin-left:1rem;text-decoration:none;font-weight:600}
+.main-nav a.active{color:var(--white)}
+.hero{padding:3.5rem 0;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+.hero-inner{text-align:center}
+.hero h2{font-size:2rem;margin-bottom:0.5rem}
+.hero p{color:var(--muted);margin-bottom:1rem}
+.btn{background:var(--red);border:none;color:#fff;padding:0.6rem 1rem;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:0.5rem 0.9rem}
+.cta-row{display:flex;gap:1rem;justify-content:center}
+.now-playing{display:flex;justify-content:space-between;gap:1rem;background:var(--panel);padding:1rem;border-radius:10px;margin-top:-1.5rem;align-items:center}
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+.card{background:var(--glass);padding:1rem;border-radius:10px}
+.dj-section{margin-top:1.5rem}
+.dj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.dj-card{background:var(--panel);padding:1rem;border-radius:10px;text-align:center}
+.dj-avatar{height:100px;background:linear-gradient(135deg,#111,#222);border-radius:8px;margin-bottom:0.75rem}
+.site-footer{border-top:1px solid rgba(255,255,255,0.03);padding:1rem 0;margin-top:2rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.socials a{margin-left:0.75rem;color:var(--muted);text-decoration:none}
+/* Player bar */
+.player-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:linear-gradient(90deg,var(--green),var(--white),var(--red),var(--aussie-blue));padding:0.5rem 0.8rem;border-radius:999px;display:flex;align-items:center;gap:1rem;width:min(980px,95%);box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+.player-left{display:flex;align-items:center;gap:0.8rem}
+.player-logo{width:52px;height:52px;border-radius:8px}
+.track-title{font-weight:700}
+.track-sub{font-size:0.85rem;color:var(--muted)}
+.player-controls{margin-left:auto;display:flex;align-items:center;gap:0.6rem}
+.icon-btn{background:transparent;border:none;color:#fff;font-size:1.1rem;cursor:pointer}
+input[type=range]{width:120px}
+/* Responsive */
+@media(max-width:720px){
+  .hero h2{font-size:1.4rem}
+  .now-playing{flex-direction:column;align-items:flex-start}
+  .player-bar{width:calc(100% - 24px);bottom:12px}
+  .main-nav{display:none}
+}
+.schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.day{background:var(--panel);padding:1rem;border-radius:10px}
+.contact-main{display:grid;grid-template-columns:1fr 320px;gap:2rem;padding:2rem 0}
+.contact-form{background:var(--panel);padding:1rem;border-radius:10px}
+.contact-form label{display:block;margin-top:0.6rem;color:var(--muted)}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:0.6rem;margin-top:0.25rem;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+.address{background:var(--glass);padding:1rem;border-radius:10px}
+.podcast-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pod-card{background:var(--panel);padding:1rem;border-radius:10px}
+@media(max-width:900px){.contact-main{grid-template-columns:1fr}.podcast-list{grid-template-columns:1fr}}
+.readmore{display:inline-block;margin-top:0.6rem;color:var(--white);text-decoration:none}
+
+
+/* js/script.js */
+(function(){
+  // Elementi player
+  const players = Array.from(document.querySelectorAll('audio[id^="radioPlayer"]'))
+  const toggles = Array.from(document.querySelectorAll('button[id^="toggleBtn"]'))
+  const vols = Array.from(document.querySelectorAll('input[id^="vol"]'))
+  const playBtnMain = document.getElementById('playBtn')
+
+  // Year update
+  function updateYear(){
+    const y = new Date().getFullYear()
+    document.querySelectorAll('[id^="year"]').forEach(el=>el.textContent = y)
+  }
+  updateYear()
+
+  if(players.length===0) return
+  const mainPlayer = players[0]
+
+  // Set volume from first vol control
+  const firstVol = vols[0]
+  if(firstVol) mainPlayer.volume = parseFloat(firstVol.value)
+
+  function syncPlayPause(){
+    if(mainPlayer.paused){
+      mainPlayer.play().catch(e=>console.log('Autoplay bloccato',e))
+      toggles.forEach(t=>t.textContent='⏸')
+      if(playBtnMain) playBtnMain.textContent='⏸ In diretta'
+    } else {
+      mainPlayer.pause()
+      toggles.forEach(t=>t.textContent='▶')
+      if(playBtnMain) playBtnMain.textContent='▶ Ascolta la diretta'
+    }
+  }
+
+  toggles.forEach(t=>t.addEventListener('click', syncPlayPause))
+  playBtnMain && playBtnMain.addEventListener('click', syncPlayPause)
+
+  vols.forEach(v=>{
+    v.addEventListener('input', ()=>{ mainPlayer.volume = parseFloat(v.value) })
+  })
+
+  // Ensure only one radio audio plays (and keep podcast controls separate)
+  players.forEach(p=>{
+    p.addEventListener('play', ()=>{
+      players.forEach(other=>{ if(other!==p) other.pause() })
+    })
+  })
+
+  // Simple current show logic (static example)
+  const currentShowEl = document.getElementById('currentShow')
+  if(currentShowEl) currentShowEl.textContent = 'Morning Italia con DJ Marco — 06:00'
+})();
+
+
+<!-- README: istruzioni -->
+RETE ITALIA - Sito statico completo
+1) Crea cartella progetto con questa struttura:
+   /rete-italia/
+     index.html
+     programs.html
+     about.html
+     podcast.html
+     contacts.html
+     /css/style.css
+     /js/script.js
+     /assets/logo.png
+     /assets/pod1.mp3 (opzionale)
+     /assets/pod2.mp3 (opzionale)
+2) Se vuoi che il form contatti invii a una mail reale, sostituisci info@reteitalia.example con la tua email.
+3) Carica su Netlify / Vercel / GitHub Pages per pubblicare.
+
+--- FINE FILES ---
